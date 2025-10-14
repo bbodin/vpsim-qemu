@@ -3241,6 +3241,12 @@ foreach target : target_dirs
       'sources': files('softmmu/main.c'),
       'dependencies': []
     }]
+    vpsim_libs = [{
+      'name': 'vsim-system-' + target_name,
+      'win_subsystem': 'console',
+      'sources': files('softmmu/vpsim.c'),
+      'dependencies': []
+    }]
     if targetos == 'windows' and (sdl.found() or gtk.found())
       execs += [{
         'name': 'qemu-system-' + target_name + 'w',
@@ -3266,6 +3272,18 @@ foreach target : target_dirs
       'dependencies': []
     }]
   endif
+  foreach exe: vpsim_libs
+      exe_name = exe['name']
+      vpsim = executable(exe_name, exe['sources'],
+               install: true,
+               c_args: c_args + ['-DVPSIM_LIB'],
+               dependencies: arch_deps + deps + exe['dependencies'],
+               objects: lib.extract_all_objects(recursive: true),
+               link_language: link_language,
+               link_depends: [block_syms, qemu_syms] + exe.get('link_depends', []),
+               link_args: link_args,
+               win_subsystem: exe['win_subsystem'])
+  endforeach
   foreach exe: execs
     exe_name = exe['name']
     if targetos == 'darwin'
