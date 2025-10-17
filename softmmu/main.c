@@ -51,6 +51,26 @@ int modelprovider_configure(int argc, char **argv, char **envp)
 int main(int argc, char **argv, char **envp)
 #endif
 {
+    if (argv) {
+        printf("Arguments (%d):\n", argc);
+
+        for (int i = 0; i < argc; i++) {
+            printf(" argv[%d]: %s\n", i, argv[i]);
+        }
+        for (int i = 1; i < argc; i++) {
+            printf("  \"%s\"", argv[i]);
+        }
+        printf("\n");
+    }
+    
+    if (envp){
+        printf("Environment variables:\n");
+
+        for (char **env = envp; *env != NULL; env++) {
+            printf(" %s\n", *env);
+        }
+    }
+
     qemu_init(argc, argv, envp);
     return 0;
 }

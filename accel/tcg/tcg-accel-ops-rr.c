@@ -316,7 +316,17 @@ static void *rr_cpu_thread_fn(void *arg)
         rr_deal_with_unplugged_cpus();
     }
 
+
     rcu_remove_force_rcu_notifier(&force_rcu);
+
+    // Make sure to update the CPU counters before exiting the thread
+    CPUState *cpu_iter;
+    CPU_FOREACH(cpu_iter) {
+        qslave_update_counter(cpu_iter);
+    }
+
+
+
     rcu_unregister_thread();
     return NULL;
 }
