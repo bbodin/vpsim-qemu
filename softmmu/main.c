@@ -52,13 +52,10 @@ int main(int argc, char **argv, char **envp)
 #endif
 {
     if (argv) {
-        printf("Arguments (%d):\n", argc);
+        printf("Qemu Arguments :");
 
-        for (int i = 0; i < argc; i++) {
-            printf(" argv[%d]: %s\n", i, argv[i]);
-        }
         for (int i = 1; i < argc; i++) {
-            printf("  \"%s\"", argv[i]);
+            printf(" \"%s\"", argv[i]);
         }
         printf("\n");
     }
