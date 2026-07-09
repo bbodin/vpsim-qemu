@@ -930,6 +930,13 @@ qslave_stat_entry* qslave_cpu_get_stat(int index, char* name) {
 }
 
 void modelprovider_cpu_get_stats(int index, uint32_t* count, void** entries) {
+	
+	// We update the counters before providing them
+	CPUState *cpu_iter;
+    CPU_FOREACH(cpu_iter) {
+        qslave_update_counter(cpu_iter);
+    }
+
 	*entries=&qslave_stat_cpu[index];
 	*count = sizeof(qslave_cpu_stat)/sizeof(qslave_stat_entry);
 }
