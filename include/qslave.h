@@ -57,6 +57,9 @@ extern ICacheMissCb qslave_icache_miss_cb;
 extern AddVictimCb qslave_add_victim_cb;
 extern bool qslave_counter_enable;
 
+void qslave_update_counter(CPUState *);
+void qslave_incr_counter(unsigned long *);
+
 void qslave_icache_miss(uint64_t addr, unsigned size, int* tb_hit_flag);
 
 enum OuterStat {
