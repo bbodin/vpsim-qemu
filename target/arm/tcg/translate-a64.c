@@ -26,6 +26,7 @@
 #include "semihosting/semihost.h"
 #include "cpregs.h"
 #include "qslave.h"
+#include "sysemu/cpu-timers.h"
 
 unsigned long qslave_fp_instr = 0;
 unsigned long qslave_sve_instr = 0;
@@ -97,6 +98,10 @@ void qslave_update_counter(CPUState *cpu)
 {
     if (!qslave_counter_enable)
         return;
+
+    if (icount_enabled()) {
+        icount_update(cpu);
+    }    
 
     qslave_stat_cpu[cpu->cpu_index].executed_fp_instructions.v += qslave_fp_instr;
     qslave_stat_cpu[cpu->cpu_index].executed_sve_instructions.v += qslave_sve_instr;
